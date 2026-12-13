@@ -21,6 +21,10 @@ by Flux. The `CI / deploy` check turns green once theseems.io serves that commit
 Cache headers live in `nginx-site.conf`. Anything under `/assets/` has a content hash in its name, so
 browsers and Cloudflare keep it for a year. The page itself gets checked on every visit.
 
+Security headers are there too. The CSP lets in this site, Umami, and the theme script in `index.html`
+by its hash. Change that script and `pnpm build` fails, printing the new hash to put in. Loading
+anything from another host needs it added to the CSP first.
+
 ## Markdown for agents
 
 `/` answers `Accept: text/markdown` with the page as Markdown, built by `src/markdown.js`. Projects
