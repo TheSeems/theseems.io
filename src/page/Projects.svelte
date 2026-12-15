@@ -71,7 +71,7 @@
       {variant}
       accent={p.accent}
     >
-      <!-- A soft tint for the highlight; 80% in dark mode so it doesn't outshine the text. -->
+      <!-- A soft tint for the highlight. -->
       {text.before}{#if text.highlight}<span class="text-lime-700 dark:text-lime-400/80"
           >{text.highlight}</span
         >{/if}{text.after}
