@@ -71,8 +71,7 @@
       {variant}
       accent={p.accent}
     >
-      <!-- The highlight: a little easter egg, tinted the green of Minecraft's experience orbs.
-           Quiet on purpose: in dark mode it sits at 80% so it doesn't outshine the text around it. -->
+      <!-- A soft tint for the highlight; 80% in dark mode so it doesn't outshine the text. -->
       {text.before}{#if text.highlight}<span class="text-lime-700 dark:text-lime-400/80"
           >{text.highlight}</span
         >{/if}{text.after}
