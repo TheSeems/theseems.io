@@ -31,6 +31,26 @@
   /** Everything else, newest first, collapsed behind "Show more" so the picks stay the page. */
   const archive = projects.filter((p) => p.pinned !== true).sort((a, b) => b.year - a.year);
 
+  /**
+   * A description split around its `highlight`, a phrase copied exactly from it (non-breaking spaces
+   * included), so the page can tint that phrase. All plain text, which Svelte escapes; no {@html}.
+   * @param {(typeof projects)[number]} p
+   */
+  function descriptionParts(p) {
+    const at = p.highlight ? p.description.indexOf(p.highlight) : -1;
+    if (!p.highlight || at < 0) {
+      if (import.meta.env.DEV && p.highlight) {
+        console.warn(`projects.json: ${p.title}'s highlight isn't in its description`);
+      }
+      return { before: p.description, highlight: "", after: "" };
+    }
+    return {
+      before: p.description.slice(0, at),
+      highlight: p.highlight,
+      after: p.description.slice(at + p.highlight.length),
+    };
+  }
+
   /** @param {Event} e */
   function onArchiveToggle(e) {
     const open = /** @type {HTMLDetailsElement} */ (e.currentTarget).open;
@@ -40,6 +60,7 @@
 
 {#snippet entries(/** @type {typeof projects} */ list, variant = "plain")}
   {#each list as p (p.title)}
+    {@const text = descriptionParts(p)}
     <Project
       url={p.url}
       title={p.title}
@@ -50,7 +71,10 @@
       {variant}
       accent={p.accent}
     >
-      {p.description}
+      <!-- A soft tint for the highlight. -->
+      {text.before}{#if text.highlight}<span class="text-lime-700 dark:text-lime-400/80"
+          >{text.highlight}</span
+        >{/if}{text.after}
     </Project>
   {/each}
 {/snippet}
